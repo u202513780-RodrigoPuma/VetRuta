@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VetRuta - Reservas Veterinarias e Historial de Mascotas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <a href="#inicio" class="logo" data-view="inicio" aria-label="Ir al inicio de VetRuta">
+      <svg class="logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#0d9488" />
+        <path d="M16 9v14M9 16h14" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+      </svg>
+      <span>VetRuta</span>
+    </a>
+
+    <div class="header-actions">
+      <button type="button" class="btn-account" id="btn-account" data-view="cuenta">
+        <span id="account-btn-label">Cuenta</span>
+      </button>
+
+      <div class="menu-wrapper">
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="hamburger-btn"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="dropdown-menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="dropdown-menu" id="dropdown-menu" aria-label="Menú principal">
+          <button type="button" class="dropdown-item" data-view="inicio">Inicio</button>
+          <button type="button" class="dropdown-item" data-view="reservar">Reservar cita</button>
+          <button type="button" class="dropdown-item" data-view="citas">Ver citas reservadas</button>
+          <button type="button" class="dropdown-item" data-view="sobre-nosotros">Sobre nosotros</button>
+          <button type="button" class="dropdown-item" data-view="cuenta">Cuenta</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- BODY PRINCIPAL -->
+  <main class="main-container">
+    <!-- VISTA INICIO (Dividida en dos partes) -->
+    <section id="view-inicio" class="view active">
+      <div class="hero-split">
+        <div class="hero-left">
+          <h1>VetRuta</h1>
+          <p class="hero-summary">
+            VetRuta centraliza la reserva de citas veterinarias junto con el historial clínico de tu mascota.
+            Nos distingue mantener un registro ordenado y accesible de cada consulta, vacuna y tratamiento previo
+            para que tanto dueños como veterinarios conozcan las atenciones recibidas y eviten diagnósticos erróneos.
+          </p>
+          <div class="hero-buttons">
+            <button type="button" class="btn btn-primary" data-view="reservar">Reservar cita</button>
+            <button type="button" class="btn btn-secondary" data-view="citas">Ver citas reservadas</button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <img
+            src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=900&q=80"
+            alt="Veterinario atendiendo a una mascota"
+            class="hero-image"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 450%22><rect width=%22600%22 height=%22450%22 rx=%2216%22 fill=%22%23ccfbf1%22/><circle cx=%22300%22 cy=%22190%22 r=%2270%22 fill=%22%230d9488%22/><rect x=%22190%22 y=%22280%22 width=%22220%22 height=%22110%22 rx=%2224%22 fill=%22%230f766e%22/><text x=%22300%22 y=%22345%22 font-family=%22sans-serif%22 font-size=%2222%22 fill=%22white%22 text-anchor=%22middle%22>Atención Veterinaria VetRuta</text></svg>';"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA RESERVAR CITA -->
+    <section id="view-reservar" class="view" hidden>
+      <div class="section-header">
+        <h2>Reservar cita</h2>
+        <button type="button" class="btn-link" data-view="inicio">Volver al inicio</button>
+      </div>
+
+      <form id="booking-form" class="card form-grid">
+        <div class="form-group">
+          <label for="appointment-date">Fecha de atención</label>
+          <input type="date" id="appointment-date" required />
+        </div>
+
+        <div class="form-group">
+          <label>Horarios disponibles</label>
+          <div id="time-slots" class="slots-grid" role="radiogroup" aria-label="Horarios disponibles"></div>
+          <input type="hidden" id="selected-time" required />
+        </div>
+
+        <div class="form-group">
+          <label for="pet-name">Nombre de la mascota</label>
+          <input type="text" id="pet-name" placeholder="Ej. Max" required />
+        </div>
+
+        <div class="form-group">
+          <label for="pet-species">Especie / Raza</label>
+          <input type="text" id="pet-species" placeholder="Ej. Perro - Mestizo" required />
+        </div>
+
+        <div class="form-group">
+          <label for="visit-reason">Motivo de la consulta</label>
+          <input type="text" id="visit-reason" placeholder="Ej. Control general, vacunación, revisión" required />
+        </div>
+
+        <div class="form-group">
+          <label for="pet-photo">Foto de la mascota (opcional)</label>
+          <input type="file" id="pet-photo" accept="image/*" />
+          <div id="photo-preview-container" class="photo-preview" hidden>
+            <img id="photo-preview" alt="Vista previa de la mascota" />
+          </div>
+        </div>
+
+        <div class="form-group form-group-full">
+          <label for="previous-records">Anteriores registros médicos / observaciones</label>
+          <textarea
+            id="previous-records"
+            rows="4"
+            placeholder="Indica vacunas previas, alergias, medicamentos o diagnósticos anteriores para evitar errores médicos..."
+          ></textarea>
+        </div>
+
+        <div class="form-group-full">
+          <button type="submit" class="btn btn-primary">Confirmar reserva</button>
+          <p id="booking-feedback" class="feedback-msg" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- VISTA CONSULTAR CITAS RESERVADAS -->
+    <section id="view-citas" class="view" hidden>
+      <div class="section-header">
+        <h2>Citas reservadas</h2>
+        <button type="button" class="btn-link" data-view="inicio">Volver al inicio</button>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="pendientes">Citas pendientes</button>
+        <button type="button" class="tab-btn" data-tab="pasadas">Citas pasadas y registros</button>
+      </div>
+
+      <div id="tab-pendientes" class="tab-panel active">
+        <div id="pending-list" class="cards-list"></div>
+      </div>
+
+      <div id="tab-pasadas" class="tab-panel" hidden>
+        <div id="past-list" class="cards-list"></div>
+      </div>
+    </section>
+
+    <!-- VISTA SOBRE NOSOTROS -->
+    <section id="view-sobre-nosotros" class="view" hidden>
+      <div class="section-header">
+        <h2>Sobre nosotros</h2>
+        <button type="button" class="btn-link" data-view="inicio">Volver al inicio</button>
+      </div>
+
+      <div class="card content-box">
+        <h3>¿Cómo funciona VetRuta?</h3>
+        <p>
+          VetRuta nace para resolver un problema frecuente en la atención veterinaria: la pérdida o dispersión
+          del historial clínico de las mascotas entre distintas consultas.
+        </p>
+        <ol class="steps-list">
+          <li>
+            <strong>1. Registro unificado:</strong> Al crear tu cuenta y registrar a tu mascota, almacenas sus datos
+            básicos y antecedentes médicos en un solo lugar.
+          </li>
+          <li>
+            <strong>2. Reserva con contexto clínico:</strong> Al agendar un horario disponible, adjuntas los registros
+            anteriores de tu mascota para que el veterinario los revise antes de atenderla.
+          </li>
+          <li>
+            <strong>3. Seguimiento de atenciones realizadas:</strong> Cada cita completada guarda el registro del
+            procedimiento o diagnóstico efectuado, evitando tratamientos duplicados o diagnósticos erróneos.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- VISTA CUENTA -->
+    <section id="view-cuenta" class="view" hidden>
+      <div class="section-header">
+        <h2>Cuenta</h2>
+        <button type="button" class="btn-link" data-view="inicio">Volver al inicio</button>
+      </div>
+
+      <!-- Formulario de acceso / registro -->
+      <div id="auth-container" class="card">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-auth-tab="login">Iniciar sesión</button>
+          <button type="button" class="tab-btn" data-auth-tab="register">Registrarse</button>
+        </div>
+
+        <form id="login-form" class="form-stack">
+          <div class="form-group">
+            <label for="login-email">Correo electrónico</label>
+            <input type="email" id="login-email" required placeholder="usuario@correo.com" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Contraseña</label>
+            <input type="password" id="login-password" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn btn-primary">Iniciar sesión</button>
+          <p id="login-feedback" class="feedback-msg"></p>
+        </form>
+
+        <form id="register-form" class="form-stack" hidden>
+          <div class="form-group">
+            <label for="reg-name">Nombre completo del dueño</label>
+            <input type="text" id="reg-name" required placeholder="Ana Torres" />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Correo electrónico</label>
+            <input type="email" id="reg-email" required placeholder="ana@correo.com" />
+          </div>
+          <div class="form-group">
+            <label for="reg-phone">Teléfono</label>
+            <input type="tel" id="reg-phone" required placeholder="999 888 777" />
+          </div>
+          <div class="form-group">
+            <label for="reg-pet-name">Nombre de la mascota principal</label>
+            <input type="text" id="reg-pet-name" required placeholder="Luna" />
+          </div>
+          <div class="form-group">
+            <label for="reg-pet-info">Especie / Raza y edad</label>
+            <input type="text" id="reg-pet-info" required placeholder="Gato - Siamés, 2 años" />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Contraseña</label>
+            <input type="password" id="reg-password" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn btn-primary">Crear cuenta</button>
+        </form>
+      </div>
+
+      <!-- Detalles de la cuenta cuando ha iniciado sesión -->
+      <div id="profile-container" class="card content-box" hidden>
+        <h3>Detalles de la cuenta y mascota</h3>
+        <div id="profile-details" class="profile-grid"></div>
+        <div class="hero-buttons">
+          <button type="button" class="btn btn-primary" data-view="reservar">Reservar cita con estos datos</button>
+          <button type="button" class="btn btn-secondary" id="logout-btn">Cerrar sesión</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA CONTACTOS -->
+    <section id="view-contactos" class="view" hidden>
+      <div class="section-header">
+        <h2>Contactos</h2>
+        <button type="button" class="btn-link" data-view="inicio">Volver al inicio</button>
+      </div>
+      <div class="card content-box">
+        <p><strong>Correo de atención:</strong> contacto@vetruta.com</p>
+        <p><strong>Teléfono:</strong> +51 01 456 7890</p>
+        <p><strong>Horario de soporte:</strong> Lunes a Sábado, 8:00 a.m. - 7:00 p.m.</p>
+      </div>
+    </section>
+
+    <!-- VISTA REDES -->
+    <section id="view-redes" class="view" hidden>
+      <div class="section-header">
+        <h2>Redes</h2>
+        <button type="button" class="btn-link" data-view="inicio">Volver al inicio</button>
+      </div>
+      <div class="card content-box">
+        <ul class="social-list">
+          <li><strong>Instagram:</strong> @vetruta.oficial</li>
+          <li><strong>Facebook:</strong> /VetRutaSaludAnimal</li>
+          <li><strong>X (Twitter):</strong> @VetRutaApp</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <nav class="footer-links" aria-label="Enlaces del pie de página">
+      <button type="button" class="footer-link" data-view="sobre-nosotros">Sobre nosotros</button>
+      <button type="button" class="footer-link" data-view="contactos">Contactos</button>
+      <button type="button" class="footer-link" data-view="redes">Redes</button>
+    </nav>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
